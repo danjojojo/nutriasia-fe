@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated Figma shader module, kept verbatim
+    "lib/custom-effects/**",
   ]),
 ]);
 
