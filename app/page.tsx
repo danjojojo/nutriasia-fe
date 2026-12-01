@@ -3,6 +3,7 @@ import { BrandsScene } from "@/components/brands/brands-scene";
 import { DeliverScene } from "@/components/deliver/deliver-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ImpactScene } from "@/components/impact/impact-scene";
+import { NewsScene } from "@/components/news/news-scene";
 import { PeopleScene } from "@/components/people/people-scene";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <DeliverScene />
       <PeopleScene />
       <ImpactScene />
+      <NewsScene />
     </main>
   );
 }
