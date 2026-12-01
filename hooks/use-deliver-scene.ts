@@ -15,10 +15,11 @@ const IN = "power2.in";
 // Offsets from the layers' resting (CSS) positions, i.e. off-stage on the left (Figma variant 1 shifted
 // OFFSTAGE_EXTRA further left, so nothing peeks in on windows wider than the 16:9 frame), to the Figma
 // variants, in 1440x810 stage pixels.
-// Variant 1 -> 2: the hand carries the truck in; 2 -> 3: the hand lets go and backs out.
+// Variant 1 -> 2: the hand carries the truck in; 2 -> 3: the hand lets go and backs all the way out
+// (Figma's variant 3 leaves a sliver of it on stage, so it returns to its off-stage start instead).
 const OFFSTAGE_EXTRA = 400;
 const CARRY_IN = { x: 750 + OFFSTAGE_EXTRA, y: 224 };
-const HAND_OUT = { x: 366 + OFFSTAGE_EXTRA, y: -13 };
+const HAND_OUT = { x: 0, y: 0 };
 // Variant 3 -> 4: the track (2559px wide) pans left by its overflow past the 1440px stage
 const TRACK_PAN_X = -1119;
 
