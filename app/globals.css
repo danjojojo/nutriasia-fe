@@ -22,6 +22,11 @@
   --color-brand-orange: #ff8300;
   --color-brand-red: #ee3442;
   --color-brand-green: #00833b;
+  --color-brand-cream: #ffe6cc;
+  --color-banig-green: #5e9339;
+  --color-banig-orange: #e67314;
+  --color-banig-blue: #037ba7;
+  --color-banig-yellow: #e9ad36;
   --font-sans: var(--next-font-switzer), sans-serif;
   --font-recoleta: var(--next-font-recoleta), serif;
   --font-switzer: var(--next-font-switzer), sans-serif;
