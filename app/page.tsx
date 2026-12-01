@@ -1,6 +1,7 @@
 import { BentoGrid } from "@/components/bento/bento-grid";
 import { BrandsScene } from "@/components/brands/brands-scene";
 import { DeliverScene } from "@/components/deliver/deliver-scene";
+import { FooterScene } from "@/components/footer/footer-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ImpactScene } from "@/components/impact/impact-scene";
 import { NewsScene } from "@/components/news/news-scene";
@@ -8,14 +9,17 @@ import { PeopleScene } from "@/components/people/people-scene";
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <HeroBanner />
-      <BentoGrid />
-      <BrandsScene />
-      <DeliverScene />
-      <PeopleScene />
-      <ImpactScene />
-      <NewsScene />
-    </main>
+    <>
+      <main className="flex-1">
+        <HeroBanner />
+        <BentoGrid />
+        <BrandsScene />
+        <DeliverScene />
+        <PeopleScene />
+        <ImpactScene />
+        <NewsScene />
+      </main>
+      <FooterScene />
+    </>
   );
 }
