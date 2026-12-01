@@ -2,6 +2,7 @@ import { BentoGrid } from "@/components/bento/bento-grid";
 import { BrandsScene } from "@/components/brands/brands-scene";
 import { DeliverScene } from "@/components/deliver/deliver-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
+import { ImpactScene } from "@/components/impact/impact-scene";
 import { PeopleScene } from "@/components/people/people-scene";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
       <BrandsScene />
       <DeliverScene />
       <PeopleScene />
+      <ImpactScene />
     </main>
   );
 }
