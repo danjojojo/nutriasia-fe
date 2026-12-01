@@ -14,6 +14,11 @@
     tan(atan2(100vw, 1440px)),
     tan(atan2(100svh, 810px))
   );
+  /* The deliver scene fits the whole 1440x810 frame inside the viewport instead of covering it */
+  --deliver-scale: min(
+    tan(atan2(100vw, 1440px)),
+    tan(atan2(100svh, 810px))
+  );
 }
 
 @theme inline {
@@ -78,6 +83,18 @@ body {
   mask-size: var(--steam-w, 100%) 868px;
   mask-repeat: repeat-y;
   mask-position: var(--steam-x, 0px) var(--steam-y, 0px);
+}
+
+/* Export routes are revealed from the hub outwards by animating --reveal (0% -> 100%) */
+.route-reveal {
+  mask-image: linear-gradient(#000 0 0);
+  mask-repeat: no-repeat;
+  mask-position: left;
+  mask-size: var(--reveal, 0%) 100%;
+}
+
+.route-reveal-right {
+  mask-position: right;
 }
 
 .steam-shape-small,
