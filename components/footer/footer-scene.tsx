@@ -53,7 +53,6 @@ export function FooterScene() {
             height={161}
             unoptimized
             draggable={false}
-            className="h-[161px] w-[173.778px] max-w-none"
           />
           <address className="text-body not-italic *:leading-normal">
             <p>Nutri-Asia, Inc</p>
