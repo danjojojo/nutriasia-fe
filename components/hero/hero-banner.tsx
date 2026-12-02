@@ -19,6 +19,17 @@ export function HeroBanner() {
 
   useHeroIntro(scope, () => setIntroDone(true));
 
+  // The intro locks scrolling, so it must always play from the top. Without this, a refresh restores
+  // the previous scroll position and the visitor is stuck mid-page until the intro finishes.
+  useEffect(() => {
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+  }, [lenis]);
+
   useEffect(() => {
     if (!lenis) return;
     if (introDone) lenis.start();

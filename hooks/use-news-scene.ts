@@ -45,7 +45,7 @@ export function useNewsScene(scope: RefObject<HTMLElement | null>) {
               ? undefined
               : {
                   trigger: section,
-                  start: "top 65%",
+                  start: "top 30%",
                   once: true,
                 },
           });

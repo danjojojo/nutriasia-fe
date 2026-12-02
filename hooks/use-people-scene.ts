@@ -55,7 +55,7 @@ export function usePeopleScene(scope: RefObject<HTMLElement | null>) {
               ? undefined
               : {
                   trigger: section,
-                  start: "top 65%",
+                  start: "top 50%",
                   once: true,
                 },
           });

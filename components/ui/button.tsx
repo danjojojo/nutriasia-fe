@@ -6,16 +6,22 @@ interface ButtonProps {
   href: string;
   children: ReactNode;
   withArrow?: boolean;
+  variant?: "light" | "green";
   className?: string;
 }
 
-export function Button({ href, children, withArrow = false, className }: ButtonProps) {
+const VARIANTS = {
+  light: "bg-white text-brand-green",
+  green: "bg-brand-green text-white",
+} as const;
+
+export function Button({ href, children, withArrow = false, variant = "light", className }: ButtonProps) {
   return (
     <Link
       href={href}
-      className={`inline-flex h-[62px] items-center justify-center gap-4 rounded-full bg-white font-switzer text-[20px] leading-normal font-semibold text-brand-green uppercase whitespace-nowrap ${
-        withArrow ? "py-1 pr-2 pl-6" : "px-6 py-2"
-      } ${className ?? ""}`}
+      className={`inline-flex h-[62px] items-center justify-center gap-4 rounded-full font-switzer text-[20px] leading-normal font-semibold uppercase whitespace-nowrap transition-colors duration-300 ${
+        VARIANTS[variant]
+      } ${withArrow ? "py-1 pr-2 pl-6" : "px-6 py-2"} ${className ?? ""}`}
     >
       {children}
       {withArrow && (

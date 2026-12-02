@@ -21,8 +21,8 @@ const SLIDES = [
   { name: "moments", from: { yPercent: 102 }, duration: 1.1, at: 0.25 },
 ] as const;
 
-// Scroll trigger point: the cards start sliding in as the section's top edge reaches 85% of the viewport
-const TRIGGER_START = "top 85%";
+// Scroll trigger point: the cards start sliding in as the section's top edge reaches 30% of the viewport
+const TRIGGER_START = "top 30%";
 
 /** Plays the bento slide-in once, when the section scrolls into view. */
 export function useBentoReveal(scope: RefObject<HTMLElement | null>) {
