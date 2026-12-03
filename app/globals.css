@@ -14,6 +14,12 @@
     tan(atan2(100vw, 1440px)),
     tan(atan2(100svh, 810px))
   );
+  /* Portrait hero: the 375x812 mobile frame covers the viewport; the nav only fits the width */
+  --m-scale: max(
+    tan(atan2(100vw, 375px)),
+    tan(atan2(100svh, 812px))
+  );
+  --m-width-scale: tan(atan2(100vw, 375px));
   /* The deliver scene fits the whole 1440x810 frame inside the viewport instead of covering it */
   --deliver-scale: min(
     tan(atan2(100vw, 1440px)),
@@ -40,7 +46,7 @@
 
 /* Type styles as used in the Figma design */
 @utility text-display {
-  @apply font-recoleta text-[60px] leading-[0.987] font-medium md:text-[112px] md:leading-[0.87] md:font-semibold;
+  @apply font-recoleta text-[56px] leading-[0.987] font-medium md:text-[112px] md:leading-[0.87] md:font-semibold;
 }
 
 @utility text-heading {
@@ -75,6 +81,11 @@ body {
 .intro-frame {
   top: calc(50svh / var(--hero-scale) - 405px);
   scale: calc(var(--intro-scale) / var(--hero-scale));
+}
+
+/* Mobile intro frame (375x812) centred on the viewport height */
+.intro-frame-mobile {
+  top: calc(50svh / var(--m-scale) - 406px);
 }
 
 /* Steam wisps: a soft gradient window (--steam-y, animated by GSAP) slides through each wisp shape */

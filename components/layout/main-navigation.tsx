@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { HeroImage } from "@/components/hero/hero-image";
 import { Button } from "@/components/ui/button";
+import { MaskIcon } from "@/components/ui/mask-icon";
 import { useNavVisibility } from "@/hooks/use-nav-visibility";
 
 interface NavItem {
@@ -20,24 +21,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: "News", href: "#", hasMenu: true },
   { label: "Careers", href: "#" },
 ];
-
-// The white SVG icons are used as masks so they follow the current text colour.
-function MaskIcon({ src, size }: { src: string; size: number }) {
-  return (
-    <span
-      aria-hidden
-      className="block shrink-0 bg-current"
-      style={{
-        width: size,
-        height: size,
-        maskImage: `url(${src})`,
-        maskSize: "contain",
-        maskRepeat: "no-repeat",
-        maskPosition: "center",
-      }}
-    />
-  );
-}
 
 // Laid out on the 1440px design width and scaled to the viewport width, like the hero canvas.
 export function MainNavigation({ className, ...props }: ComponentProps<"header">) {

@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef, type RefObject } from "react";
+import { DESKTOP_QUERY } from "@/lib/breakpoints";
 
 gsap.registerPlugin(useGSAP);
 
@@ -50,7 +51,11 @@ const CAPIZ_PANELS = ["capiz-left", "capiz-left-2", "capiz-right", "capiz-right-
  * Positions are relative to each layer's resting (CSS) position, taken from the Figma frames.
  * `onComplete` fires once the hero has settled (or immediately when reduced motion is preferred).
  */
-export function useHeroIntro(scope: RefObject<HTMLElement | null>, onComplete: () => void) {
+export function useHeroIntro(
+  scope: RefObject<HTMLElement | null>,
+  onComplete: () => void,
+  introPlayed: RefObject<boolean>,
+) {
   const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
@@ -229,20 +234,23 @@ export function useHeroIntro(scope: RefObject<HTMLElement | null>, onComplete: (
         return tl;
       };
 
-      setInitialStates();
-
       const mm = gsap.matchMedia(scope.current ?? undefined);
       mm.add(
         {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          fullMotion: "(prefers-reduced-motion: no-preference)",
+          reduceMotion: `${DESKTOP_QUERY} and (prefers-reduced-motion: reduce)`,
+          fullMotion: `${DESKTOP_QUERY} and (prefers-reduced-motion: no-preference)`,
         },
         (context) => {
+          setInitialStates();
           const timeline = buildTimeline();
+
           if (context.conditions?.reduceMotion) {
             timeline.progress(1, true);
             gsap.killTweensOf([...steamWindows, el("splash-float")]);
             onCompleteRef.current();
+          } else if (introPlayed.current) {
+            timeline.progress(1, true);
+            gsap.killTweensOf(el("splash-float"));
           }
         },
       );
