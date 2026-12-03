@@ -3,6 +3,7 @@
 import { ShaderEffect, type Shader } from "@figma/expressive-components";
 import { manifest, render, setup } from "@/lib/custom-effects/dither";
 import { BrandsImage } from "./brands-image";
+import type { BrandsVariant } from "./brands-variant";
 
 // Kept at module scope so the shader chain stays stable across renders.
 const DITHER: Shader[] = [
@@ -22,13 +23,21 @@ const DITHER: Shader[] = [
   },
 ];
 
+// Each variant rests below the stage (Figma variant 1).
+const LAYOUT = {
+  desktop: { root: "top-[776px] left-[876px]", width: 580, height: 466 },
+  mobile: { root: "top-[817px] left-[358px]", width: 313.648, height: 252.173 },
+} as const;
+
 // The hand holding the remote, dithered by the Figma "Dither" effect. Browsers without WebGPU +
-// HTML-in-Canvas fall back to the plain image. It rests below the stage (Figma variant 1).
-export function DitheredHand() {
+// HTML-in-Canvas fall back to the plain image.
+export function DitheredHand({ variant }: { variant: BrandsVariant }) {
+  const { root, width, height } = LAYOUT[variant];
+
   return (
-    <div data-brands="hand" className="absolute top-[776px] left-[876px] h-[466px] w-[580px]">
-      <ShaderEffect shaders={DITHER} width={580} height={466}>
-        <div className="relative h-[466px] w-[580px]">
+    <div data-brands="hand" className={`absolute ${root}`} style={{ width, height }}>
+      <ShaderEffect shaders={DITHER} width={width} height={height}>
+        <div className="relative" style={{ width, height }}>
           <BrandsImage name="hand-remote.webp" />
         </div>
       </ShaderEffect>

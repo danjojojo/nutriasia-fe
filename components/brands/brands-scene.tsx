@@ -2,30 +2,41 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { useBrandsScene } from "@/hooks/use-brands-scene";
+import { DESKTOP_BRANDS, useBrandsScene } from "@/hooks/use-brands-scene";
 import { BrandsImage } from "./brands-image";
+import { BrandsMobile } from "./brands-mobile";
 import { DitheredHand } from "./dithered-hand";
 import { RetroTv } from "./retro-tv";
 import { Snacks } from "./snacks";
 
+// Renders both layouts (CSS shows one).
+export function BrandsScene() {
+  return (
+    <>
+      <BrandsDesktop />
+      <BrandsMobile />
+    </>
+  );
+}
+
 // 1440x810 stage covering the viewport, pinned while the TV scene plays. Copy and the paper start
 // hidden / below the stage (Figma variant 3) and the paper keeps scrolling into the 278px tail.
-export function BrandsScene() {
+function BrandsDesktop() {
   const scope = useRef<HTMLElement>(null);
 
-  useBrandsScene(scope);
+  useBrandsScene(scope, DESKTOP_BRANDS);
 
   return (
-    <section ref={scope} aria-label="Our brands" className="relative overflow-hidden bg-brand-cream">
+    <section ref={scope} aria-label="Our brands" className="relative overflow-hidden bg-brand-cream max-md:hidden">
       <div data-brands="stage" className="relative h-[calc(810px*var(--intro-scale))]">
         <div className="absolute top-0 left-1/2 h-[810px] w-[1440px] origin-top -translate-x-1/2 scale-(--intro-scale)">
           <div className="absolute inset-0 overflow-clip">
             <div className="absolute top-[-1px] left-0 h-[812px] w-[1440px]">
               <BrandsImage name="background.webp" />
             </div>
-            <RetroTv />
-            <DitheredHand />
-            <Snacks />
+            <RetroTv variant="desktop" />
+            <DitheredHand variant="desktop" />
+            <Snacks variant="desktop" />
             <p
               data-brands="eyebrow"
               className="invisible absolute inset-x-0 top-[56px] text-center text-eyebrow text-white"

@@ -14,11 +14,11 @@ export function MobileNavigation({ className, ...props }: ComponentProps<"header
     <header
       {...props}
       inert={hidden}
-      className={`fixed top-0 left-0 z-50 h-20 w-screen origin-top-left scale-(--m-width-scale) border-b transition-[background-color,color,border-color,translate] duration-300 ${
+      className={`fixed top-0 left-0 z-50 h-20 w-full origin-top-left border-b transition-[background-color,color,border-color,translate] duration-300 ${
         solid ? "border-transparent bg-white text-brand-green" : "border-white bg-transparent text-white"
-      } ${hidden ? "-translate-y-[calc(100%*var(--m-width-scale))]" : "translate-y-0"} ${className ?? ""}`}
+      } ${hidden ? "-translate-y-[calc(100%*var(--m-width-scale))]" : "translate-y-0"} ${className ?? ""} flex justify-between items-center px-4`}
     >
-      <Link href="/" aria-label="NutriAsia home" className="absolute top-2 left-[23px] block h-[55.088px] w-[59.46px]">
+      <Link href="/" aria-label="NutriAsia home" className="relative block h-[55.088px] w-[59.46px]">
         <HeroImage
           name="logo-nav.svg"
           alt=""
@@ -31,7 +31,7 @@ export function MobileNavigation({ className, ...props }: ComponentProps<"header
         />
       </Link>
 
-      <button type="button" aria-label="Open menu" className="absolute top-[20.4px] right-[33px] size-10">
+      <button type="button" aria-label="Open menu" className="relative size-10">
         <MaskIcon src="/images/hero/menu.svg" size={40} />
       </button>
     </header>

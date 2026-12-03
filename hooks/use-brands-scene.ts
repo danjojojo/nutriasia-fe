@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RefObject } from "react";
+import { DESKTOP_MEDIA, MOBILE_MEDIA } from "./use-bento-reveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -12,13 +13,46 @@ const brands = (name: string) => `[data-brands="${name}"]`;
 const OUT = "power3.out";
 const IN_OUT = "power2.inOut";
 
-// Offsets from the layers' resting (CSS) positions to the Figma variants, in 1440x810 stage pixels.
+interface Offset {
+  x: number;
+  y: number;
+}
+
+interface Transform extends Offset {
+  rotation: number;
+  scale: number;
+}
+
+interface BrandsMotion {
+  media: string;
+  handIn: Offset;
+  handOut: Partial<Offset>;
+  tv: Transform;
+  snacks: Transform;
+  paperRise: number;
+}
+
+// Offsets from the layers' resting (CSS) positions to the Figma variants, in stage pixels.
 // Variant 1 -> 2: the hand slides up from below the stage; 3 -> 4: everything scatters to the corners.
-const HAND_IN = { x: -16, y: -346 };
-const HAND_OUT_X = 569;
-const TV_SCATTER = { x: -627.79, y: 107.9, rotation: 17.11, scale: 0.478 };
-const SNACKS_SCATTER = { x: 608.79, y: -238.5, rotation: -17.55, scale: 0.556 };
-const PAPER_RISE_Y = -341;
+export const DESKTOP_BRANDS: BrandsMotion = {
+  media: DESKTOP_MEDIA,
+  handIn: { x: -16, y: -346 },
+  handOut: { x: 569 },
+  tv: { x: -627.79, y: 107.9, rotation: 17.11, scale: 0.478 },
+  snacks: { x: 608.79, y: -238.5, rotation: -17.55, scale: 0.556 },
+  paperRise: -341,
+};
+
+// 375x820 stage: the TV tucks into the bottom-left, the snacks into the bottom-right, and the hand
+// ends up behind the paper in the Figma final frame
+export const MOBILE_BRANDS: BrandsMotion = {
+  media: MOBILE_MEDIA,
+  handIn: { x: -224, y: -272 },
+  handOut: { x: -8, y: 24 },
+  tv: { x: -129.02, y: 240.75, rotation: 19.19, scale: 0.638 },
+  snacks: { x: 104.67, y: -79.12, rotation: -9.97, scale: 0.524 },
+  paperRise: -232,
+};
 
 // Frames of the static flicker: mirrored noise reads as a new frame without any extra asset
 const STATIC_FRAMES = [
@@ -35,9 +69,10 @@ const PIN_DISTANCE = "+=220%";
 /**
  * Pins the "Our Brands" stage and plays: remote enters -> TV switches channel -> TV, snacks and hand
  * scatter to the corners while the copy appears and the torn paper rises over them.
- * With reduced motion the scene jumps straight to its end state and nothing is pinned.
+ * With reduced motion the scene jumps straight to its end state and nothing is pinned. The desktop and
+ * mobile layouts are separate sections, so each only builds its timeline while its own media query matches.
  */
-export function useBrandsScene(scope: RefObject<HTMLElement | null>) {
+export function useBrandsScene(scope: RefObject<HTMLElement | null>, motion: BrandsMotion) {
   useGSAP(
     () => {
       const section = scope.current;
@@ -50,8 +85,8 @@ export function useBrandsScene(scope: RefObject<HTMLElement | null>) {
 
       mm.add(
         {
-          fullMotion: "(prefers-reduced-motion: no-preference)",
-          reduceMotion: "(prefers-reduced-motion: reduce)",
+          fullMotion: `${motion.media} and (prefers-reduced-motion: no-preference)`,
+          reduceMotion: `${motion.media} and (prefers-reduced-motion: reduce)`,
         },
         (context) => {
           const reduceMotion = Boolean(context.conditions?.reduceMotion);
@@ -72,7 +107,7 @@ export function useBrandsScene(scope: RefObject<HTMLElement | null>) {
           });
 
           // 1. Remote enters from the bottom-right and points at the TV
-          tl.to(el("hand"), { ...HAND_IN, duration: 1 }, 0)
+          tl.to(el("hand"), { ...motion.handIn, duration: 1 }, 0)
             .to(el("hand"), { rotation: -2, duration: 0.15, ease: "power1.inOut" }, 1.05)
             .to(el("hand"), { rotation: 0, duration: 0.15, ease: "power1.inOut" }, 1.2);
 
@@ -83,10 +118,10 @@ export function useBrandsScene(scope: RefObject<HTMLElement | null>) {
             .to(el("tv-flash"), { opacity: 0, duration: 0.25, ease: "power1.out" }, 1.4);
 
           // 3. Scatter: TV bottom-left, snacks + hand bottom-right, torn paper rises over them
-          tl.to(el("tv"), { ...TV_SCATTER, duration: 1.5, ease: IN_OUT }, 2)
-            .to(el("snacks"), { ...SNACKS_SCATTER, duration: 1.5, ease: IN_OUT }, 2)
-            .to(el("hand"), { x: HAND_OUT_X, duration: 1.5, ease: IN_OUT }, 2)
-            .to(el("paper"), { y: PAPER_RISE_Y, duration: 1.3 }, 2.2)
+          tl.to(el("tv"), { ...motion.tv, duration: 1.5, ease: IN_OUT }, 2)
+            .to(el("snacks"), { ...motion.snacks, duration: 1.5, ease: IN_OUT }, 2)
+            .to(el("hand"), { ...motion.handOut, duration: 1.5, ease: IN_OUT }, 2)
+            .to(el("paper"), { y: motion.paperRise, duration: 1.3 }, 2.2)
             .fromTo(
               el("eyebrow"),
               { autoAlpha: 0, y: 32 },
