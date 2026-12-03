@@ -2,9 +2,10 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { useImpactScene } from "@/hooks/use-impact-scene";
-import { IMPACT_LAYERS } from "./impact-layers";
+import { DESKTOP_IMPACT, useImpactScene } from "@/hooks/use-impact-scene";
 import { ImpactImage } from "./impact-image";
+import { ImpactLayerStack } from "./impact-layer-stack";
+import { IMPACT_LAYERS } from "./impact-layers";
 
 // The 1440x810 Figma frame is fitted to the viewport and anchored to its bottom left, over a full-bleed banig backdrop.
 // On windows wider than 16:9 the photos run on past the frame, and the pan stops short so the coast fills the edge.
@@ -14,24 +15,19 @@ import { ImpactImage } from "./impact-image";
 export function ImpactScene() {
   const scope = useRef<HTMLElement>(null);
 
-  useImpactScene(scope);
+  useImpactScene(scope, DESKTOP_IMPACT);
 
   return (
-    <section ref={scope} aria-label="How we create responsibly" className="relative overflow-hidden bg-[#669f3e]">
+    <section
+      ref={scope}
+      aria-label="How we create responsibly"
+      className="relative overflow-hidden bg-[#669f3e] max-md:hidden"
+    >
       <div data-impact="stage" className="relative isolate h-svh overflow-hidden bg-[#669f3e]">
         <ImpactImage name="background.webp" className="object-cover opacity-80 mix-blend-soft-light" />
         <div className="absolute bottom-0 left-0 h-[810px] w-[1440px] origin-bottom-left scale-(--deliver-scale)">
           <div data-impact="track" className="absolute top-0 left-0 h-[810px] w-[3187px]">
-            {IMPACT_LAYERS.map(({ name, image, boxes: [[left, top, width, height]] }) => (
-              <div
-                key={name}
-                data-impact={name}
-                className="absolute origin-top-left"
-                style={{ left, top, width, height }}
-              >
-                <ImpactImage name={image} />
-              </div>
-            ))}
+            <ImpactLayerStack layers={IMPACT_LAYERS} />
             <p data-impact="eyebrow" className="absolute top-[184px] left-[115px] w-[715px] text-eyebrow text-white opacity-0">
               How we create responsibly
             </p>
