@@ -14,9 +14,10 @@ export function MobileNavigation({ className, ...props }: ComponentProps<"header
     <header
       {...props}
       inert={hidden}
-      className={`fixed top-0 left-0 z-50 h-20 w-full origin-top-left border-b transition-[background-color,color,border-color,translate] duration-300 ${
+      // Slid via `top`: the hero intro (GSAP) owns this element's transform and resets `translate` to none.
+      className={`fixed left-0 z-50 h-20 w-full origin-top-left border-b transition-[background-color,color,border-color,top] duration-300 ${
         solid ? "border-transparent bg-white text-brand-green" : "border-white bg-transparent text-white"
-      } ${hidden ? "-translate-y-[calc(100%*var(--m-width-scale))]" : "translate-y-0"} ${className ?? ""} flex justify-between items-center px-4`}
+      } ${hidden ? "-top-20" : "top-0"} ${className ?? ""} flex justify-between items-center px-4`}
     >
       <Link href="/" aria-label="NutriAsia home" className="relative block h-[55.088px] w-[59.46px]">
         <HeroImage
