@@ -1,25 +1,35 @@
 "use client";
 
 import { useRef } from "react";
-import { useBentoReveal } from "@/hooks/use-bento-reveal";
+import { DESKTOP_MEDIA, DESKTOP_SLIDES, useBentoReveal } from "@/hooks/use-bento-reveal";
 import { BentoImage } from "./bento-image";
+import { BentoMobile } from "./bento-mobile";
 
 const TITLE = "font-recoleta text-[80px] leading-[0.87] font-medium";
 const LARGE_TITLE = "font-recoleta text-[96px] leading-[0.87] font-medium";
 const SUBTITLE = "font-switzer text-[24px] leading-[1.4] font-normal";
 
-// Cards are 1px larger than their grid slot (later siblings cover the overhang) so scaled, separately
-// animated layers never leave a hairline seam between them.
+// Renders both layouts (CSS shows one). Cards are 1px larger than their grid slot (later siblings cover
+// the overhang) so scaled, separately animated layers never leave a hairline seam between them.
 export function BentoGrid() {
+  return (
+    <>
+      <BentoDesktop />
+      <BentoMobile />
+    </>
+  );
+}
+
+function BentoDesktop() {
   const scope = useRef<HTMLElement>(null);
 
-  useBentoReveal(scope);
+  useBentoReveal(scope, DESKTOP_SLIDES, DESKTOP_MEDIA);
 
   return (
     <section
       ref={scope}
       aria-label="NutriAsia at a glance"
-      className="relative h-[calc(754px*var(--hero-width-scale))] overflow-hidden bg-brand-cream"
+      className="relative h-[calc(754px*var(--hero-width-scale))] overflow-hidden bg-brand-cream max-md:hidden"
     >
       {/* 1440x754 design canvas, scaled to the viewport width */}
       <div className="absolute top-0 left-1/2 h-[754px] w-[1440px] origin-top -translate-x-1/2 scale-(--hero-width-scale)">
