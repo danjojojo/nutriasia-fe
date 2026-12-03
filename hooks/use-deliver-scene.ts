@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RefObject } from "react";
+import { DESKTOP_MEDIA, MOBILE_MEDIA } from "./use-bento-reveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -12,16 +13,44 @@ const deliver = (name: string) => `[data-deliver="${name}"]`;
 const OUT = "power2.out";
 const IN = "power2.in";
 
-// Offsets from the layers' resting (CSS) positions, i.e. off-stage on the left (Figma variant 1 shifted
-// OFFSTAGE_EXTRA further left, so nothing peeks in on windows wider than the 16:9 frame), to the Figma
-// variants, in 1440x810 stage pixels.
-// Variant 1 -> 2: the hand carries the truck in; 2 -> 3: the hand lets go and backs all the way out
-// (Figma's variant 3 leaves a sliver of it on stage, so it returns to its off-stage start instead).
+interface Offset {
+  x: number;
+  y: number;
+}
+
+interface DeliverMotion {
+  media: string;
+  // Variant 1 -> 2: the hand carries the truck in from its resting (off-stage) position
+  carryIn: Offset;
+  // Variant 3 -> 4: how far the track pans left, and how far the truck drifts while it does
+  panX: number;
+  truckPanX: number;
+}
+
+// Offsets are from the layers' resting (CSS) positions, i.e. off-stage on the left (Figma variant 1 shifted
+// OFFSTAGE_EXTRA further left, so nothing peeks in on windows wider than the frame), to the Figma variants,
+// in stage pixels.
 const OFFSTAGE_EXTRA = 400;
-const CARRY_IN = { x: 750 + OFFSTAGE_EXTRA, y: 224 };
+
+// 1440x810 stage; the 2559px-wide track pans by its overflow past the stage
+export const DESKTOP_DELIVER: DeliverMotion = {
+  media: DESKTOP_MEDIA,
+  carryIn: { x: 750 + OFFSTAGE_EXTRA, y: 224 },
+  panX: -1119,
+  truckPanX: 0,
+};
+
+// 375x810 stage: the truck also drifts back a little as the track pans
+export const MOBILE_DELIVER: DeliverMotion = {
+  media: MOBILE_MEDIA,
+  carryIn: { x: 328 + OFFSTAGE_EXTRA, y: 288 },
+  panX: -604,
+  truckPanX: -52,
+};
+
+// 2 -> 3: the hand lets go and backs all the way out (Figma's variant 3 leaves a sliver of it on stage,
+// so it returns to its off-stage start instead)
 const HAND_OUT = { x: 0, y: 0 };
-// Variant 3 -> 4: the track (2559px wide) pans left by its overflow past the 1440px stage
-const TRACK_PAN_X = -1119;
 
 const TRUCK_BOB_PX = 3;
 const TRUCK_BOB_SECONDS = 0.11;
@@ -36,9 +65,10 @@ const PIN_DISTANCE = "+=300%";
  * Pins the "How we deliver at scale" stage and plays: the hand places the delivery truck -> the
  * track pans from the chefs' panel to the export map while the truck stays put, so it reads as
  * driving across -> the shipping routes draw out from the Philippines hub, which then pulses.
- * With reduced motion the scene jumps straight to its end state and nothing is pinned.
+ * With reduced motion the scene jumps straight to its end state and nothing is pinned. The desktop and
+ * mobile layouts are separate sections, so each only builds its timeline while its own media query matches.
  */
-export function useDeliverScene(scope: RefObject<HTMLElement | null>) {
+export function useDeliverScene(scope: RefObject<HTMLElement | null>, motion: DeliverMotion) {
   useGSAP(
     () => {
       const section = scope.current;
@@ -51,8 +81,8 @@ export function useDeliverScene(scope: RefObject<HTMLElement | null>) {
 
       mm.add(
         {
-          fullMotion: "(prefers-reduced-motion: no-preference)",
-          reduceMotion: "(prefers-reduced-motion: reduce)",
+          fullMotion: `${motion.media} and (prefers-reduced-motion: no-preference)`,
+          reduceMotion: `${motion.media} and (prefers-reduced-motion: reduce)`,
         },
         (context) => {
           const reduceMotion = Boolean(context.conditions?.reduceMotion);
@@ -92,26 +122,28 @@ export function useDeliverScene(scope: RefObject<HTMLElement | null>) {
           });
 
           // 1. The hand brings the truck in and sets it down; 2. it lets go and backs out
-          tl.to([el("hand"), el("truck")], { ...CARRY_IN, duration: 1.2 }, 0).to(
+          tl.to([el("hand"), el("truck")], { ...motion.carryIn, duration: 1.2 }, 0).to(
             el("hand"),
             { ...HAND_OUT, duration: 0.9, ease: IN },
             1.4,
           );
 
           // 3. The track pans to the export map; the truck bobs on its mark as the scenery rolls past
-          tl.addLabel("pan", 2.5)
-            .to(el("track"), { x: TRACK_PAN_X, duration: 2.2, ease: "none" }, "pan")
-            .to(
-              el("truck"),
-              {
-                y: CARRY_IN.y - TRUCK_BOB_PX,
-                duration: TRUCK_BOB_SECONDS,
-                repeat: TRUCK_BOB_REPEATS,
-                yoyo: true,
-                ease: "sine.inOut",
-              },
-              "pan",
-            );
+          tl.addLabel("pan", 2.5).to(el("track"), { x: motion.panX, duration: 2.2, ease: "none" }, "pan");
+          if (motion.truckPanX) {
+            tl.to(el("truck"), { x: motion.carryIn.x + motion.truckPanX, duration: 2.2, ease: "none" }, "pan");
+          }
+          tl.to(
+            el("truck"),
+            {
+              y: motion.carryIn.y - TRUCK_BOB_PX,
+              duration: TRUCK_BOB_SECONDS,
+              repeat: TRUCK_BOB_REPEATS,
+              yoyo: true,
+              ease: "sine.inOut",
+            },
+            "pan",
+          );
 
           // 4. Shipping routes draw out from the hub, then the scene holds
           tl.fromTo(

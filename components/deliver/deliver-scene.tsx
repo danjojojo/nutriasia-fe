@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { useDeliverScene } from "@/hooks/use-deliver-scene";
+import { DESKTOP_DELIVER, useDeliverScene } from "@/hooks/use-deliver-scene";
 import { DeliverImage } from "./deliver-image";
 import { ExportRoutes } from "./export-routes";
 
@@ -24,10 +24,10 @@ const BANIG_TILES = [
 export function DeliverScene() {
   const scope = useRef<HTMLElement>(null);
 
-  useDeliverScene(scope);
+  useDeliverScene(scope, DESKTOP_DELIVER);
 
   return (
-    <section ref={scope} aria-label="How we deliver at scale" className="relative overflow-hidden bg-brand-cream">
+    <section ref={scope} aria-label="How we deliver at scale" className="relative overflow-hidden bg-brand-cream max-md:hidden">
       <div data-deliver="stage" className="relative h-svh overflow-hidden">
         <div className="absolute bottom-0 left-1/2 h-[810px] w-[1440px] origin-bottom -translate-x-1/2 scale-(--deliver-scale)">
           <div data-deliver="track" className="absolute top-0 left-0 h-[810px] w-[2559px]">

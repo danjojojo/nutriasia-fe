@@ -25,6 +25,11 @@
     tan(atan2(100vw, 1440px)),
     tan(atan2(100svh, 810px))
   );
+  /* ...and the portrait 375x810 frame likewise */
+  --deliver-m-scale: min(
+    tan(atan2(100vw, 375px)),
+    tan(atan2(100svh, 810px))
+  );
 }
 
 @theme inline {

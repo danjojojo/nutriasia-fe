@@ -1,5 +1,6 @@
 import { BentoGrid } from "@/components/bento/bento-grid";
 import { BrandsScene } from "@/components/brands/brands-scene";
+import { DeliverMobile } from "@/components/deliver/deliver-mobile";
 import { DeliverScene } from "@/components/deliver/deliver-scene";
 import { FooterScene } from "@/components/footer/footer-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
@@ -15,6 +16,7 @@ export default function Home() {
         <BentoGrid />
         <BrandsScene />
         <DeliverScene />
+        <DeliverMobile />
         <PeopleScene />
         <ImpactScene />
         <NewsScene />
