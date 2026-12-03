@@ -6,6 +6,7 @@ import { FooterScene } from "@/components/footer/footer-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ImpactMobile } from "@/components/impact/impact-mobile";
 import { ImpactScene } from "@/components/impact/impact-scene";
+import { NewsMobile } from "@/components/news/news-mobile";
 import { NewsScene } from "@/components/news/news-scene";
 import { PeopleMobile } from "@/components/people/people-mobile";
 import { PeopleScene } from "@/components/people/people-scene";
@@ -24,6 +25,7 @@ export default function Home() {
         <ImpactScene />
         <ImpactMobile />
         <NewsScene />
+        <NewsMobile />
       </main>
       <FooterScene />
     </>

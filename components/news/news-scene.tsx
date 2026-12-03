@@ -2,33 +2,12 @@
 
 import { useRef } from "react";
 import { useNewsScene } from "@/hooks/use-news-scene";
+import { ARTICLES } from "./news-articles";
 import { NewsCard } from "./news-card";
 import { NewsImage } from "./news-image";
 
-const ARTICLES = [
-  {
-    photo: "photo-1.webp",
-    left: 43,
-    year: "1991",
-    href: "#",
-    title: "Golden Fiesta’s G.O.L.D.E.N. Movement Bring Heart Health Closer to Communities",
-  },
-  {
-    photo: "photo-2.webp",
-    left: 385.68,
-    year: "1991",
-    href: "#",
-    title: "Nutri-Asia Recognized Among Top Corporate Contributors at Cabuyao’s 14th Cityhood Anniversary",
-  },
-  { photo: "photo-3.webp", left: 728.37, year: "1991", href: "#", title: "PRESS RELEASE" },
-  {
-    photo: "photo-4.webp",
-    left: 1071.05,
-    year: "1991",
-    href: "https://nutriasia.com/nutriasia-joins-circulaunchpad-to-inspire-start-up-social-entrepreneurs/",
-    title: "Nutriasia Joins Circulaunchpad to Inspire Start Up Social Entrepreneurs",
-  },
-];
+// Left edge of each card in the 1440px frame
+const CARD_LEFTS = [43, 385.68, 728.37, 1071.05];
 
 // The 1440x810 Figma frame is scaled to the viewport width. Every animated layer is hidden at rest and the
 // hook plays them into Figma's final variant.
@@ -41,7 +20,7 @@ export function NewsScene() {
     <section
       ref={scope}
       aria-label="What and how we keep creating"
-      className="relative h-[calc(810px*var(--hero-width-scale))] overflow-hidden bg-brand-cream"
+      className="relative h-[calc(810px*var(--hero-width-scale))] overflow-hidden bg-brand-cream max-md:hidden"
     >
       <div className="absolute top-0 left-0 h-[810px] w-[1440px] origin-top-left scale-(--hero-width-scale)">
         <div
@@ -68,14 +47,14 @@ export function NewsScene() {
           <br />
           Something New
         </h2>
-        {ARTICLES.map(({ photo, left, ...article }) => (
+        {ARTICLES.map((article, index) => (
           <article
-            key={photo}
+            key={article.photo}
             data-news="card"
-            style={{ left }}
+            style={{ left: CARD_LEFTS[index] }}
             className="absolute top-[387px] h-[322.884px] w-[326.682px] opacity-0"
           >
-            <NewsCard photo={photo} {...article} />
+            <NewsCard {...article} />
           </article>
         ))}
       </div>
