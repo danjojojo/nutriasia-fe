@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { usePeopleScene } from "@/hooks/use-people-scene";
+import { DESKTOP_PEOPLE, usePeopleScene } from "@/hooks/use-people-scene";
 import { PeopleImage } from "./people-image";
 
 // The 1440x880 Figma frame is scaled to the viewport width and anchored to the bottom of the section, so the
@@ -12,13 +12,13 @@ import { PeopleImage } from "./people-image";
 export function PeopleScene() {
   const scope = useRef<HTMLElement>(null);
 
-  usePeopleScene(scope);
+  usePeopleScene(scope, DESKTOP_PEOPLE);
 
   return (
     <section
       ref={scope}
       aria-label="Who makes it happen"
-      className="relative h-[calc(880px*var(--hero-width-scale))] overflow-hidden bg-brand-orange"
+      className="relative h-[calc(880px*var(--hero-width-scale))] overflow-hidden bg-brand-orange max-md:hidden"
     >
       <PeopleImage name="background.webp" />
       <div className="absolute bottom-0 left-0 h-[880px] w-[1440px] origin-bottom-left scale-(--hero-width-scale)">

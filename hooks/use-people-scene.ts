@@ -11,15 +11,33 @@ const people = (name: string) => `[data-people="${name}"]`;
 
 const OUT = "power3.out";
 
-// Offsets from the layers' resting (CSS) positions, i.e. Figma variant 1, to variant 2, in 1440x880 frame pixels.
-// The building keeps its mask because it scales with the element: variant 2 is variant 1 at 0.7188x.
-const BUILDING = { x: 159.04, y: 156.83, scale: 0.7188 };
-const COPY_RISE = 40;
-const GROUP_IN = {
-  "group-left": { x: 633 },
-  "group-center": { y: -279 },
-  "group-right": { x: -404 },
+interface PeopleLayout {
+  building: { x: number; y: number; scale: number };
+  groups: Record<string, { x?: number; y?: number }>;
+}
+
+// Offsets from the layers' resting (CSS) positions, i.e. Figma variant 1, to variant 2, in frame pixels.
+// The building keeps its mask because it scales with the element: variant 2 is variant 1 scaled down.
+export const DESKTOP_PEOPLE: PeopleLayout = {
+  building: { x: 159.04, y: 156.83, scale: 0.7188 },
+  groups: {
+    "group-left": { x: 633 },
+    "group-center": { y: -279 },
+    "group-right": { x: -404 },
+  },
 };
+
+// 375x820 mobile frame
+export const MOBILE_PEOPLE: PeopleLayout = {
+  building: { x: 131.07, y: 155.98, scale: 0.6356 },
+  groups: {
+    "group-left": { x: 120 },
+    "group-center": { y: -168 },
+    "group-right": { x: -112 },
+  },
+};
+
+const COPY_RISE = 40;
 
 // Subtle depth: the headquarters drifts up relative to the foreground as the section scrolls past
 const BUILDING_PARALLAX_PX = -15;
@@ -29,7 +47,7 @@ const BUILDING_PARALLAX_PX = -15;
  * back -> the copy rises in, one line at a time -> the employee groups slide in around it.
  * With reduced motion the scene jumps straight to its end state.
  */
-export function usePeopleScene(scope: RefObject<HTMLElement | null>) {
+export function usePeopleScene(scope: RefObject<HTMLElement | null>, layout: PeopleLayout) {
   useGSAP(
     () => {
       const section = scope.current;
@@ -60,12 +78,12 @@ export function usePeopleScene(scope: RefObject<HTMLElement | null>) {
                 },
           });
 
-          tl.to(el("building"), { ...BUILDING, duration: 1.2, ease: "power3.inOut" }, 0);
+          tl.to(el("building"), { ...layout.building, duration: 1.2, ease: "power3.inOut" }, 0);
 
           const copy = ["eyebrow", "headline", "body", "cta"].flatMap(el);
           tl.to(copy, { y: -COPY_RISE, opacity: 1, duration: 0.85, stagger: 0.1 }, 0.6);
 
-          Object.entries(GROUP_IN).forEach(([name, offset], index) => {
+          Object.entries(layout.groups).forEach(([name, offset], index) => {
             tl.to(el(name), { ...offset, duration: 1.1 }, 0.8 + index * 0.1);
           });
 
