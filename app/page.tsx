@@ -2,6 +2,7 @@ import { BentoGrid } from "@/components/bento/bento-grid";
 import { BrandsScene } from "@/components/brands/brands-scene";
 import { DeliverMobile } from "@/components/deliver/deliver-mobile";
 import { DeliverScene } from "@/components/deliver/deliver-scene";
+import { FooterMobile } from "@/components/footer/footer-mobile";
 import { FooterScene } from "@/components/footer/footer-scene";
 import { HeroBanner } from "@/components/hero/hero-banner";
 import { ImpactMobile } from "@/components/impact/impact-mobile";
@@ -28,6 +29,7 @@ export default function Home() {
         <NewsMobile />
       </main>
       <FooterScene />
+      <FooterMobile />
     </>
   );
 }

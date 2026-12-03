@@ -3,26 +3,9 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { useFooterScene } from "@/hooks/use-footer-scene";
+import { FOOTER_COLUMNS, FOOTER_SOCIALS } from "./footer-content";
 import { FooterImage } from "./footer-image";
 import { FOOTER_PRODUCTS } from "./footer-products";
-
-const COLUMNS = [
-  { title: "Our company", left: 502, links: ["Our Heritage", "Our Values", "Awards"] },
-  { title: "Recipes", left: 731, links: ["Our Heritage", "Our Values", "Awards", "Link", "Link"] },
-  {
-    title: "Our products",
-    left: 961,
-    links: ["Datu Puti", "Silver Swan", "Mang Tomas", "UFC", "PAPA", "Golden Fiesta", "Jufran", "Locally", "Mafran"],
-  },
-  { title: "Help and support", left: 1190, links: ["Contact US", "Privacy Policy", "Terms and Condition"] },
-];
-
-const SOCIALS = [
-  { name: "Facebook", icon: "facebook.svg" },
-  { name: "Instagram", icon: "instagram.svg" },
-  { name: "TikTok", icon: "tiktok.svg" },
-  { name: "YouTube", icon: "youtube.svg" },
-];
 
 const LINK_STYLE = "pointer-events-auto underline-offset-4 hover:underline focus-visible:underline";
 
@@ -37,7 +20,7 @@ export function FooterScene() {
   return (
     <footer
       ref={scope}
-      className="relative isolate h-[calc(810px*var(--hero-width-scale))] overflow-hidden bg-[#047940]"
+      className="relative isolate h-[calc(810px*var(--hero-width-scale))] overflow-hidden bg-[#047940] max-md:hidden"
     >
       <FooterImage name="background.webp" className="object-cover mix-blend-darken" />
       <div className="absolute top-0 left-0 h-[810px] w-[1440px] origin-top-left scale-(--hero-width-scale)">
@@ -69,7 +52,7 @@ export function FooterScene() {
             </p>
           </address>
           <ul className="flex gap-4">
-            {SOCIALS.map(({ name, icon }) => (
+            {FOOTER_SOCIALS.map(({ name, icon }) => (
               <li key={name}>
                 <a
                   href="#"
@@ -87,7 +70,7 @@ export function FooterScene() {
           aria-label="Footer"
           className="pointer-events-none absolute inset-0 z-10 text-white"
         >
-          {COLUMNS.map(({ title, left, links }) => (
+          {FOOTER_COLUMNS.map(({ title, left, links }) => (
             <div key={title} style={{ left }} className="absolute top-[195px] w-[210px]">
               <h2 className="mb-4 text-eyebrow">{title}</h2>
               <ul className="flex flex-col items-start gap-4">
